@@ -1,6 +1,101 @@
-<!doctype html>
-<html lang="ja"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'">
-<meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>患者さん向け説明書｜安全点検中</title><style>body{max-width:620px;padding:6vw 24px;margin:auto;font:16px/1.9 system-ui,sans-serif;color:#193f39;background:#faf9f5}h1{font-size:26px}p{background:white;padding:22px;border-top:4px solid #a84026;border-radius:6px}a{color:#065b55}</style></head>
-<body><main><b>医療ツール集　／　安全点検中</b><h1>患者さん向け説明書</h1><p>患者情報やAPIキーを入力せず、院内で承認された手順をご利用ください。外部送信とデータ保存を停止し、機能を見直しています。<br>以前から開いている画面は閉じ、最新版を再読み込みしてください。</p><a href="/">医療ツール集へ</a></main></body></html>
+<!doctype html><html lang="ja"><head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QyKblAxF9PzoRNzGktqU46dUS0pUqbeTYweSXa2ix9A='; script-src-attr 'none'; style-src 'unsafe-inline'; img-src data:; object-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>患者さん向け説明書｜医療ツール集</title><style>
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#f7f7f2;font:15px/1.78 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;color:#203b37;overflow-wrap:anywhere}main{max-width:900px;margin:auto;padding:20px clamp(15px,4vw,36px) 48px}nav,.row,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}nav{font-size:13px;color:#3b655d;border-bottom:1px solid #c7d6cc;padding:0 0 14px}nav a{font-weight:bold;text-decoration:none}a{color:#006359;text-underline-offset:3px}h1{font:600 clamp(24px,4.5vw,34px)/1.55 "Hiragino Mincho ProN","Yu Mincho",serif;margin:21px 0 4px}h2{font-size:19px;margin:0 0 10px}p{margin:6px 0}small,.sub,footer{font-size:13px;color:#49675f}.notice{background:#fcf0de;color:#754319;padding:12px 16px;border-left:3px solid #be7133;border-radius:5px;margin:17px 0;font-size:14px}section,.card{margin:15px 0;padding:clamp(15px,3vw,24px);border:1px solid #dce4dd;border-radius:13px;background:#fff}label{display:block;font-size:14px;font-weight:550}input,select,textarea,button{font:inherit;color:inherit;border:1px solid #b6cdc4;border-radius:8px;padding:9px 12px;background:#fff;max-width:100%;min-height:44px}textarea,select,input:not([type=checkbox],[type=radio]){width:100%;display:block;margin-top:4px;font-size:16px}textarea{resize:vertical;font-weight:400}input:is([type=checkbox],[type=radio]){min-height:0;width:18px;height:18px;accent-color:#086759;vertical-align:middle;margin-right:6px}button{cursor:pointer;font-weight:600;font-size:14px}button:hover{background:#e7f0ec}.primary,button[aria-pressed=true]{background:#086759;color:#fff;border-color:#086759}button:disabled{opacity:.52;cursor:default}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.full{grid-column:1/-1}.bar{justify-content:flex-start;margin:12px 0 8px}.bar button{flex:1;white-space:nowrap}pre{font-family:inherit;white-space:pre-wrap;word-break:break-word;margin:0;padding:16px 0;border-top:1px solid #e8efea}footer{border-top:1px solid #c7d6cc;margin-top:27px;padding-top:12px}:focus-visible{outline:3px solid #ce803c;outline-offset:3px}[hidden]{display:none!important}#status{color:#81401b;font-weight:500}dialog{max-width:min(420px,92vw);border:1px solid #c6d7cc;color:#193a34;border-radius:14px;padding:20px}dialog::backdrop{background:#17362f66}@media(max-width:610px){.grid{grid-template-columns:1fr}.bar button{padding:9px 8px;font-size:13px}body{font-size:14px}nav{font-size:12px}}@media print{body{background:white}nav,.notice,footer,.noprint,button,dialog{display:none!important}main{padding:0}section{border:none;padding:0}}
+
+ #fields{margin-top:18px}#preview{scroll-margin-top:30px}#result{border-top:4px solid #157263}
+ @media print{body:not(.approved) main{display:none}body:not(.approved):before{content:'未確認です。下書きを作成し、内容を確認してから印刷してください。'}h1,.sub,#preview{display:none}pre{border:none;font-size:11pt;line-height:1.55;padding:0}}
+ </style></head>
+<body><main><nav><a href="/">← 医療ツール集</a><span>入力内容の保存・送信なし</span></nav>
+<h1>患者さん向け説明書</h1><p class="sub">入力した内容だけを見出しごとに整理します。情報を推測したり、治療内容を補ったりする機能はありません。</p>
+
+<div class="notice noprint"><b>公開用のひな形です。実患者の情報は入力しないでください。</b><br>
+氏名・住所・連絡先・患者番号は院内の承認済みシステムで補ってください。外部AIとの接続を停止しました。旧版をご利用の方は<a href="/privacy/">保存データの確認</a>をお願いします。</div>
+<div class="bar noprint" id="tabs" role="group" aria-label="書類の種類"></div>
+<section class="noprint"><div class="row"><h2 id="heading">記入欄</h2><button id="clear">入力をクリア</button></div>
+<p class="sub">空欄は「未確認」と表示します。内容は自動保存されません。書類の切り替え、ページ移動、または15分間の無操作で消えます。</p>
+<div id="fields" class="grid"></div>
+<div class="bar"><button class="primary" id="generate">下書きを作成</button></div>
+<p id="status" role="status"></p></section>
+<section id="result" hidden><h2 id="preview" tabindex="-1">内容を確認</h2><pre id="output"></pre>
+<div class="noprint"><label><input type="checkbox" id="checked">内容と未確認箇所を確認しました</label>
+<div class="bar"><button id="print" disabled>下書きを印刷</button><button id="copy" disabled>下書きをコピー</button></div>
+<p class="sub">印刷物・クリップボードの取り扱いに注意してください。最終文書は医師の確認が必要です。</p><p role="status" id="feedback"></p></div></section>
+<dialog id="confirm"><h2>入力内容を消去しますか？</h2><p>この画面のすべての項目と下書きが消えます。</p><div class="bar"><button id="cancel">戻る</button><button id="yes" class="primary">消去して続ける</button></div></dialog>
+<noscript>使用するにはJavaScriptを有効にしてください。</noscript>
+<footer><a href="/privacy/">旧版のブラウザ保存データの確認・削除</a>　｜　公開版 2026.12.17</footer>
+</main><script>'use strict';
+const docs=[["病気の説明", ["病名", "どのような病気か", "原因・きっかけ", "主な症状", "これからの見通し"]], ["治療・お薬", ["病名", "お薬の名前・使い方", "治療の目的", "気をつけたい症状", "困ったときの対応"]], ["検査", ["検査名", "検査の目的", "当日の流れ", "準備と注意点", "結果の確認方法と時期"]], ["生活の工夫", ["病名・状態", "食事", "運動", "暮らしの工夫", "控えること"]], ["受診の目安", ["病名・状態", "すぐに受診が必要なとき", "早めに相談する目安", "次回までの観察項目", "相談窓口の確認方法"]]];
+const $=id=>document.getElementById(id);
+let selected=0, next=0, timer, expires=0;
+const inputs=()=>Array.from($('fields').querySelectorAll('textarea'));
+const dirty=()=>inputs().some(x=>x.value.trim().length>0);
+function lock(){
+ const locked=!$('checked').checked || !$('output').textContent;
+ $('print').disabled=$('copy').disabled=locked;
+ document.body.classList.toggle('approved',!locked);
+}
+function invalidate(){
+ $('result').hidden=true;
+ $('checked').checked=false;
+ $('feedback').textContent=$('output').textContent=$('status').textContent='';
+ lock();
+}
+function start(i){
+ clearTimeout(timer);expires=0;
+ if($('confirm').open)$('confirm').close();
+ selected=i; invalidate();
+ const [title,items]=docs[i];$('heading').textContent=title;
+ Array.from($('tabs').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ $('fields').replaceChildren();
+ items.forEach((item,j)=>{
+ const lab=document.createElement('label');lab.textContent=item;
+ if(items.length%2&&j===items.length-1)lab.className='full';
+ const input=document.createElement('textarea');
+ input.autocomplete='off';input.spellcheck=false;input.rows=2;input.maxLength=1200;
+ input.setAttribute('autocorrect','off');input.setAttribute('autocapitalize','off');
+ input.placeholder='未確認';
+ lab.append(input);$('fields').append(lab);
+ });
+}
+function choose(i){
+ if(!dirty()){start(i);return}
+ next=i;$('confirm').showModal();
+}
+function expire(){
+ start(selected);$('status').textContent='無操作のため入力と下書きを消去しました。';
+}
+function touch(){
+ if(expires&&Date.now()>=expires){expire();return}
+ clearTimeout(timer);expires=Date.now()+900000;timer=setTimeout(expire,900000);
+}
+docs.forEach(([label],i)=>{
+ const btn=document.createElement('button');btn.textContent=label;
+ btn.addEventListener('click',()=>{if(i!==selected)choose(i)});$('tabs').append(btn);
+});
+$('fields').addEventListener('input',invalidate);
+$('cancel').addEventListener('click',()=>$('confirm').close());
+$('yes').addEventListener('click',()=>start(next));
+$('clear').addEventListener('click',()=>choose(selected));
+$('generate').addEventListener('click',()=>{
+ invalidate();if(!dirty()){$('status').textContent='少なくとも1つの項目を記入してください。';return}
+ const [title,labels]=docs[selected];
+ const rows=inputs().map((x,i)=>'【'+labels[i]+'】\n'+(x.value.trim()||'未確認'));
+ $('output').textContent=title+'（下書き・医師確認前）\n\n'+rows.join('\n\n');
+ $('result').hidden=false;$('preview').focus();
+});
+$('checked').addEventListener('change',lock);
+$('print').addEventListener('click',()=>{if(!$('print').disabled)window.print()});
+$('copy').addEventListener('click',async()=>{
+ if($('copy').disabled)return;
+ try{await navigator.clipboard.writeText($('output').textContent);$('feedback').textContent='下書きをコピーしました。'}
+ catch{$('feedback').textContent='コピーできませんでした。必要な箇所を選択してコピーしてください。'}
+});
+document.addEventListener('input',touch,true);
+document.addEventListener('click',touch,true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&expires&&Date.now()>=expires)expire()});
+window.addEventListener('pagehide',()=>start(0));
+window.addEventListener('pageshow',()=>start(0));
+start(0);</script></body></html>
