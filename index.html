@@ -1,101 +1,381 @@
-<!doctype html><html lang="ja"><head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QyKblAxF9PzoRNzGktqU46dUS0pUqbeTYweSXa2ix9A='; script-src-attr 'none'; style-src 'unsafe-inline'; img-src data:; object-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; worker-src 'none'">
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mgBx3eDBxRzQEBpfOm1pQXsXxlQRAkh3E05lgBOOHnE='; script-src-attr 'none'; style-src 'sha256-AZ1ut6DXaL53Dakmc8GL+ftt5v8CVwp3B0AixtPiTxU='; img-src data:; connect-src 'none'; frame-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'; worker-src 'none'">
 <meta name="referrer" content="no-referrer">
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>患者さん向け説明書｜医療ツール集</title><style>
-*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#f7f7f2;font:15px/1.78 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;color:#203b37;overflow-wrap:anywhere}main{max-width:900px;margin:auto;padding:20px clamp(15px,4vw,36px) 48px}nav,.row,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}nav{font-size:13px;color:#3b655d;border-bottom:1px solid #c7d6cc;padding:0 0 14px}nav a{font-weight:bold;text-decoration:none}a{color:#006359;text-underline-offset:3px}h1{font:600 clamp(24px,4.5vw,34px)/1.55 "Hiragino Mincho ProN","Yu Mincho",serif;margin:21px 0 4px}h2{font-size:19px;margin:0 0 10px}p{margin:6px 0}small,.sub,footer{font-size:13px;color:#49675f}.notice{background:#fcf0de;color:#754319;padding:12px 16px;border-left:3px solid #be7133;border-radius:5px;margin:17px 0;font-size:14px}section,.card{margin:15px 0;padding:clamp(15px,3vw,24px);border:1px solid #dce4dd;border-radius:13px;background:#fff}label{display:block;font-size:14px;font-weight:550}input,select,textarea,button{font:inherit;color:inherit;border:1px solid #b6cdc4;border-radius:8px;padding:9px 12px;background:#fff;max-width:100%;min-height:44px}textarea,select,input:not([type=checkbox],[type=radio]){width:100%;display:block;margin-top:4px;font-size:16px}textarea{resize:vertical;font-weight:400}input:is([type=checkbox],[type=radio]){min-height:0;width:18px;height:18px;accent-color:#086759;vertical-align:middle;margin-right:6px}button{cursor:pointer;font-weight:600;font-size:14px}button:hover{background:#e7f0ec}.primary,button[aria-pressed=true]{background:#086759;color:#fff;border-color:#086759}button:disabled{opacity:.52;cursor:default}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.full{grid-column:1/-1}.bar{justify-content:flex-start;margin:12px 0 8px}.bar button{flex:1;white-space:nowrap}pre{font-family:inherit;white-space:pre-wrap;word-break:break-word;margin:0;padding:16px 0;border-top:1px solid #e8efea}footer{border-top:1px solid #c7d6cc;margin-top:27px;padding-top:12px}:focus-visible{outline:3px solid #ce803c;outline-offset:3px}[hidden]{display:none!important}#status{color:#81401b;font-weight:500}dialog{max-width:min(420px,92vw);border:1px solid #c6d7cc;color:#193a34;border-radius:14px;padding:20px}dialog::backdrop{background:#17362f66}@media(max-width:610px){.grid{grid-template-columns:1fr}.bar button{padding:9px 8px;font-size:13px}body{font-size:14px}nav{font-size:12px}}@media print{body{background:white}nav,.notice,footer,.noprint,button,dialog{display:none!important}main{padding:0}section{border:none;padding:0}}
-
- #fields{margin-top:18px}#preview{scroll-margin-top:30px}#result{border-top:4px solid #157263}
- @media print{body:not(.approved) main{display:none}body:not(.approved):before{content:'未確認です。下書きを作成し、内容を確認してから印刷してください。'}h1,.sub,#preview{display:none}pre{border:none;font-size:11pt;line-height:1.55;padding:0}}
- </style></head>
-<body><main><nav><a href="/">← 医療ツール集</a><span>入力内容の保存・送信なし</span></nav>
-<h1>患者さん向け説明書</h1><p class="sub">入力した内容だけを見出しごとに整理します。情報を推測したり、治療内容を補ったりする機能はありません。</p>
-
-<div class="notice noprint"><b>公開用のひな形です。実患者の情報は入力しないでください。</b><br>
-氏名・住所・連絡先・患者番号は院内の承認済みシステムで補ってください。外部AIとの接続を停止しました。旧版をご利用の方は<a href="/privacy/">保存データの確認</a>をお願いします。</div>
-<div class="bar noprint" id="tabs" role="group" aria-label="書類の種類"></div>
-<section class="noprint"><div class="row"><h2 id="heading">記入欄</h2><button id="clear">入力をクリア</button></div>
-<p class="sub">空欄は「未確認」と表示します。内容は自動保存されません。書類の切り替え、ページ移動、または15分間の無操作で消えます。</p>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>患者さん向け説明書｜医療ツール集</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6f0;font:16px/1.72 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;color:#203b37;overflow-wrap:anywhere}
+main{max-width:1000px;margin:auto;padding:20px clamp(15px,4vw,34px) 48px}
+nav,.bar,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav,.row{justify-content:space-between}
+nav{font-size:13px;color:#3b655d;border-bottom:1px solid #c7d6cc;padding:0 0 14px}
+nav a{font-weight:bold;text-decoration:none}
+a{color:#006359;text-underline-offset:3px}
+h1{font:600 clamp(24px,4.5vw,34px)/1.55 "Hiragino Mincho ProN","Yu Mincho",serif;margin:20px 0 3px}
+h2{font-size:19px;line-height:1.5;margin:0}
+h3{font-size:15px;margin:0}
+p{margin:5px 0}
+.sub,footer,details{font-size:14px;color:#465e57}
+.notice{background:#fcf0de;color:#754319;padding:10px 15px;border-left:3px solid #be7133;border-radius:5px;margin:16px 0;font-size:14px}
+section{margin:16px 0;padding:clamp(16px,3vw,25px);border:1px solid #d5ded7;border-radius:14px;background:#fff}
+.step{color:#17725f;font-size:15px;font-weight:600;margin-right:10px;font-variant-numeric:tabular-nums}
+label{display:block;font-size:15px;font-weight:600;min-width:0}
+textarea,button{font:inherit;color:inherit;border:1px solid #b5c8c0;border-radius:8px;padding:9px 12px;background:#fff;max-width:100%;min-height:44px}
+textarea{width:100%;display:block;margin-top:5px;font-size:16px;line-height:1.5;resize:vertical;font-weight:400}
+textarea::placeholder{color:#697871;font-size:14px}
+input[type=checkbox]{flex:none;width:21px;height:21px;accent-color:#086759;margin:2px 5px 2px 0}
+button{cursor:pointer;font-weight:600;font-size:14px}
+button:hover{background:#edf4ef}
+.primary,button[aria-pressed=true]{background:#086759;color:#fff;border-color:#086759}
+.primary:hover{background:#064d43}
+button:disabled{background:#e9edeb;color:#50655c;border-color:#d0dbd6;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.full{grid-column:1/-1}
+.bar{justify-content:flex-start;margin:12px 0 2px}
+.bar button{flex:1;white-space:nowrap}
+#templates{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:15px 0}
+#templates button{padding:7px 6px}
+#tabs{gap:5px}
+#tabs button{padding:7px;min-width:100px}
+#tabs button[aria-pressed=true]{background:#e3f0eb;border-color:#086759;color:#065548}
+#fields{margin:12px 0 19px}
+#heading,#preview{scroll-margin-top:35px}
+#fields h3{border-top:1px solid #dbe6dd;padding-top:16px;margin:3px 0 -8px;color:#0c6558}
+#source{background:#f4f7f3;padding:11px 16px;font-size:13px;margin:14px 0;color:#34544c;border-radius:8px}
+#source a{display:block}
+#status,#feedback{color:#89440e;font-weight:500}
+#result{border-top:4px solid #157263}
+#output{border:1px solid #ccdcd4;border-radius:6px;padding:16px clamp(14px,3vw,32px);margin:14px auto 17px;font-size:18px;line-height:1.55;color:#1e312e}
+#output.large{font-size:22px}
+#output .tag{font-size:.82em;font-weight:600;color:#22554b;margin:0}
+#output .draft{color:#8a3d0e}
+#output h3{font-size:1.25em;margin:5px 0 10px;font-weight:700;white-space:pre-wrap;line-height:1.4}
+.entry{border-top:1px solid #cbd7d1;padding:9px 0 8px}
+.entry h4{font-size:.92em;color:#145a50;margin:0}
+.entry p{white-space:pre-wrap;margin:1px 0 0}
+.entry.missing p{color:#884412;font-weight:500}
+.check{display:flex;align-items:flex-start;gap:5px}
+#reviewNote{font-size:14px;color:#78461f}
+#warning{font-size:14px}
+#checkedLabel{padding:13px 15px;background:#edf5f1;border-radius:8px}
+footer{border-top:1px solid #c7d6cc;margin-top:27px;padding-top:12px}
+:focus-visible{outline:3px solid #b66519;outline-offset:3px}
+[hidden]{display:none!important}
+dialog{max-width:min(420px,92vw);border:1px solid #c6d7cc;color:#193a34;border-radius:14px;padding:20px}
+dialog::backdrop{background:#17362f70}
+@media(max-width:740px){#templates{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){
+.grid{grid-template-columns:1fr}
+.bar{gap:7px}
+.bar button{padding:9px 8px;font-size:14px;white-space:normal;flex:1 1 110px}
+nav{font-size:12px}
+.row{gap:6px}
+#templates{grid-template-columns:repeat(2,minmax(0,1fr))}
+#tabs button{flex:1 1 28%;min-width:74px}
+}
+@media print{
+@page{size:A4;margin:14mm}
+body{color:#111;background:white}
+.noprint,dialog,nav,footer,button,noscript{display:none!important}
+body:not(.approved) main{display:none!important}
+body:not(.approved)::before{content:'未確認です。説明書を作成し、内容を確認してから印刷してください。'}
+main,#result,#output{margin:0;padding:0;border:0;max-width:none;color:#111}
+#output{font-size:14pt;line-height:1.42}
+#output.large{font-size:17pt;line-height:1.45}
+#output .tag,#output .draft,#output .entry h4,#output .entry.missing p{color:#111}
+#output .draft{border:1pt solid currentColor;padding:3pt 6pt;font-weight:700}
+#output h3{margin:3pt 0 6pt}
+.entry{border-top:.75pt solid #777;padding:4pt 0 5pt;break-inside:avoid}
+.entry.long{break-inside:auto}
+.entry h4,.tag,#output h3{break-after:avoid}
+.entry p{widows:2;orphans:2;overflow-wrap:anywhere}
+}
+</style></head>
+<body><main>
+<nav><a href="/">← 医療ツール集</a><span>入力内容の保存・送信なし</span></nav>
+<div class="noprint">
+<h1>患者さん向け説明書</h1>
+<p>成人の外来・訪問診療で使う説明文を編集し、次の予定や相談先と一緒に印刷できます。</p>
+<p class="notice"><b>実患者の情報は入力しないでください。</b> 氏名・住所・個人の連絡先・患者番号などは、院内の承認済みシステムで扱ってください。旧版をお使いの方は<a href="/privacy/">保存データの確認</a>をお願いします。</p>
+<section aria-labelledby="choice">
+<h2 id="choice"><span class="step">01</span>説明のテーマを選ぶ</h2>
+<p class="sub">文例を選ぶと記入欄に入ります。一般的な例です。使う前に医師が診療内容に合わせて編集してください。</p>
+<div id="templates" role="group" aria-label="説明の文例"></div>
+<h3>白紙から書く</h3>
+<div class="bar" id="tabs" role="group" aria-label="書類の種類"></div>
+</section>
+<section aria-labelledby="editor">
+<div class="row"><h2 id="editor"><span class="step">02</span><span id="heading" tabindex="-1">記入欄</span></h2><button id="clear">入力をクリア</button></div>
+<p class="sub">入力内容は保存されません。15分間の無操作、再読み込み、ページ移動で消えます。</p>
+<div id="source" hidden></div>
 <div id="fields" class="grid"></div>
-<div class="bar"><button class="primary" id="generate">下書きを作成</button></div>
-<p id="status" role="status"></p></section>
-<section id="result" hidden><h2 id="preview" tabindex="-1">内容を確認</h2><pre id="output"></pre>
-<div class="noprint"><label><input type="checkbox" id="checked">内容と未確認箇所を確認しました</label>
-<div class="bar"><button id="print" disabled>下書きを印刷</button><button id="copy" disabled>下書きをコピー</button></div>
-<p class="sub">印刷物・クリップボードの取り扱いに注意してください。最終文書は医師の確認が必要です。</p><p role="status" id="feedback"></p></div></section>
-<dialog id="confirm"><h2>入力内容を消去しますか？</h2><p>この画面のすべての項目と下書きが消えます。</p><div class="bar"><button id="cancel">戻る</button><button id="yes" class="primary">消去して続ける</button></div></dialog>
+<p class="sub">空欄は「未確認」と表示します。未確認の項目がある場合は、院内用の下書きだけを作成できます。</p>
+<div class="bar"><button class="primary" id="generate">説明書を作成して確認</button></div>
+<p id="status" role="status"></p>
+</section>
+</div>
+<section id="result" hidden aria-labelledby="preview">
+<div class="row noprint"><h2 id="preview" tabindex="-1"><span class="step">03</span>内容を確認</h2>
+<label class="check"><input id="large" type="checkbox" autocomplete="off">文字を大きくする</label></div>
+<p class="noprint" id="reviewNote" role="status"></p>
+<p class="noprint sub" id="warning">A4縦向き。文章の長さや文字サイズにより複数枚になります。印刷プレビューで改ページを確認してください。</p>
+<article id="output" aria-label="説明書のプレビュー"></article>
+<div class="noprint">
+<label class="check" id="checkedLabel"><input type="checkbox" autocomplete="off" id="checked"><span id="attest"></span></label>
+<div class="bar"><button id="print" class="primary" disabled>印刷</button><button id="copy" disabled>コピー</button><button id="edit">記入欄に戻る</button></div>
+<p class="sub">印刷物とクリップボードは画面から消去できません。次の方に移るときは入力をクリアしてください。</p>
+<p role="status" id="feedback"></p>
+</div></section>
+<dialog id="confirm" aria-labelledby="question" aria-describedby="reason"><h2 id="question">入力内容を消去しますか？</h2><p id="reason"></p><div class="bar"><button id="cancel" autofocus>戻る</button><button id="yes" class="primary">消去して続ける</button></div></dialog>
 <noscript>使用するにはJavaScriptを有効にしてください。</noscript>
 <footer><a href="/privacy/">旧版のブラウザ保存データの確認・削除</a>　｜　公開版 2026.12.17</footer>
 </main><script>'use strict';
-const docs=[["病気の説明", ["病名", "どのような病気か", "原因・きっかけ", "主な症状", "これからの見通し"]], ["治療・お薬", ["病名", "お薬の名前・使い方", "治療の目的", "気をつけたい症状", "困ったときの対応"]], ["検査", ["検査名", "検査の目的", "当日の流れ", "準備と注意点", "結果の確認方法と時期"]], ["生活の工夫", ["病名・状態", "食事", "運動", "暮らしの工夫", "控えること"]], ["受診の目安", ["病名・状態", "すぐに受診が必要なとき", "早めに相談する目安", "次回までの観察項目", "相談窓口の確認方法"]]];
+const docs=[
+ ['病気の説明',['病名','どのような病気か','原因・きっかけ','主な症状','これからの見通し']],
+ ['治療・お薬',['病名・治療のテーマ','お薬の名前・使い方','治療の目的','気をつけたい症状','困ったときの対応']],
+ ['検査',['検査名','検査の目的','当日の流れ','準備と注意点','結果の確認方法と時期']],
+ ['生活の工夫',['病名・状態','食事','運動','暮らしの工夫','控えること']],
+ ['受診の目安',['病名・状態','すぐに受診が必要なとき','早めに相談する目安','次回までの観察項目','相談窓口の確認方法']]
+];
+const sources={
+ kidney:['厚生労働省「慢性腎臓病（CKD）」医師向け資料（PDF）','https://www.mhlw.go.jp/content/001241596.pdf#page=1'],
+ egfr:['厚生労働省「尿蛋白及び血清クレアチニンに関するフィードバック文例集」（PDF）','https://www.mhlw.go.jp/content/10900000/001231390.pdf#page=158'],
+ dk:['糖尿病情報センター「腎症」','https://dmic.jihs.go.jp/general/about-dm/060/070/01.html'],
+ bp:['日本高血圧学会「家庭で血圧を測定しましょう」','https://www.jpnsh.jp/pub_katei.html'],
+ cuff:['日本高血圧学会「家庭血圧の正しいはかり方」（PDF）','https://www.jpnsh.jp/data/selfmonitoring.pdf#page=1'],
+ dm:['糖尿病情報センター「糖尿病とは」','https://dmic.jihs.go.jp/general/about-dm/010/010/01.html'],
+ meds:['厚生労働省・日本薬剤師会「知っておきたい薬の知識」お薬手帳・飲み忘れ（PDF）','https://www.pmda.go.jp/files/000226365.pdf#page=7'],
+ left:['厚生労働省・日本薬剤師会「知っておきたい薬の知識」残った薬（PDF）','https://www.pmda.go.jp/files/000226365.pdf#page=11'],
+ home:['厚生労働省「在宅医療の体制構築に係る指針」（PDF）','https://www.mhlw.go.jp/content/001103126.pdf#page=177'],
+ em:['総務省消防庁「救急車を上手に使いましょう」成人の症状・救急車の呼び方（PDF）','https://www.fdma.go.jp/publication/portal/items/portal002_japanese121.pdf#page=4']
+};
+const examples=[
+ {name:'慢性腎臓病（CKD）',kind:0,refs:['kidney','egfr','dk'],rows:[
+ ['病名','慢性腎臓病（CKD）'],
+ ['どのような病気ですか','腎臓の働きの低下や、尿にたんぱくが出るなどの異常が長く続く病気です。'],
+ ['関係する病気','高血圧や糖尿病が関係することがあります。'],
+ ['自分で気づけますか','初めは症状が出にくいため、体調が良いときも検査で確かめます。'],
+ ['次の診察で確認すること','血液と尿の検査を前回と比べます。過去の健診結果やお薬手帳があればお持ちください。'],
+ ['受診・相談の目安','新しくむくみが出たときや、むくみが強くなったときは早めに医療機関へ相談してください。']]},
+ {name:'高血圧',kind:0,refs:['bp','cuff','em'],rows:[
+ ['病名','高血圧'],
+ ['どのような病気ですか','血管の壁にかかる圧力が高い状態が続きます。'],
+ ['なぜ治療しますか','高い状態が続くと、脳や心臓、腎臓の病気が起こりやすくなります。'],
+ ['自分で気づけますか','症状が出ないことが多く、体調だけでは血圧の高さはわかりません。'],
+ ['家でできること','朝と夜の血圧と測った時刻を記録して、次の診察で見せてください。'],
+ ['受診・相談の目安','急に片側の手足に力が入らない、うまく話せないなどのときは、すぐに119番へ電話してください。']]},
+ {name:'2型糖尿病',kind:0,refs:['dm','dk'],rows:[
+ ['病名','2型糖尿病'],
+ ['どのような病気ですか','血液の中にあるブドウ糖の量を示す「血糖値」が高くなる病気です。'],
+ ['なぜ血糖値が上がりますか','血糖値を下げるインスリンが出にくくなったり、効きにくくなったりします。'],
+ ['気をつけること','自覚症状がなくても、高い血糖値が続くと目や腎臓などに影響することがあります。'],
+ ['診察で話し合うこと','食事や運動、薬の使い方について、続けやすい方法を一緒に考えます。'],
+ ['受診・相談の目安','のどの渇きが強い、尿の量が増えたといったときは、早めに医療機関へ相談してください。']]},
+ {name:'お薬の整理',kind:1,refs:['left','meds'],rows:[
+ ['テーマ','使っているお薬を一緒に確認しましょう'],
+ ['用意するもの','お薬手帳と、家に残っている薬を袋にまとめて、診察や薬局にお持ちください。'],
+ ['何を伝えますか','ほかの病院でもらった薬、市販薬、実際に飲んでいる時間や回数を教えてください。'],
+ ['確認する理由','同じ働きの薬が重なっていないか、飲み合わせに問題がないかを確認します。'],
+ ['受診・相談の目安','薬が余る、飲みにくい、使い方がわからないときは、自分で量を変えず医師や薬剤師へ相談してください。']]},
+ {name:'飲み忘れ',kind:1,refs:['meds'],rows:[
+ ['テーマ','お薬を飲み忘れたとき'],
+ ['まず確かめること','薬によって対応が違います。飲み忘れた薬の名前と、薬袋や説明書にある指示を確かめてください。'],
+ ['気をつけること','自分の判断で、忘れた分を次の分に足して飲まないでください。'],
+ ['相談のときに伝えること','薬の名前、最後に飲んだ時刻、飲み忘れた時刻、次に飲む予定の時刻を伝えてください。'],
+ ['受診・相談の目安','どうするか迷うときは、薬を飲む前に処方した医師か薬剤師へすぐに確認してください。']]},
+ {name:'腎臓の検査',kind:2,refs:['kidney','egfr','dk'],rows:[
+ ['検査名','血液と尿で調べる腎臓の検査'],
+ ['何のためですか','体調だけでは気づきにくい、腎臓の変化を調べます。'],
+ ['血液検査でわかること','血液中のクレアチニンという物質の値などから、腎臓が血液をろ過する力の目安（eGFR）を求めます。'],
+ ['尿検査でわかること','尿にたんぱくが出ていないかを調べます。'],
+ ['結果の確認','以前の結果もあればお持ちください。今回の結果と比べ、次に検査をする時期を相談します。'],
+ ['受診・相談の目安','結果を聞く予定の日が過ぎても確認できていない場合は、検査を受けた医療機関へ連絡してください。']]},
+ {name:'検査結果の確認',kind:2,refs:[],rows:[
+ ['テーマ','検査の結果を忘れずに確認しましょう'],
+ ['今回の検査と目的',''],
+ ['いつ、どうやって結果を聞きますか',''],
+ ['結果を聞くときに確認すること','気になる点、次の検査や受診が必要かどうか、これから気をつけることを聞いてください。'],
+ ['受診・相談の目安','予定の日を過ぎても結果がわからない場合や、予約の日に来られない場合は、医療機関へ連絡してください。']]},
+ {name:'家庭血圧',kind:3,refs:['cuff','bp','em'],rows:[
+ ['テーマ','家で血圧を測るとき'],
+ ['測る時間','朝は起きてから1時間以内で、朝食や朝の薬の前に。夜は寝る直前に測ります。'],
+ ['測る前に','トイレを済ませ、いすに座って1〜2分休みます。上腕に巻く血圧計を使います。'],
+ ['記録の仕方','朝と夜にそれぞれ原則2回ずつ測ります。測った時刻と毎回の値を記録し、受診時にお持ちください。'],
+ ['受診・相談の目安','急に息が苦しくなったり、片側の手足が動かなくなったりしたら、測定を待たずに119番へ電話してください。']]},
+ {name:'訪問診療の準備',kind:3,refs:['home','meds','left'],rows:[
+ ['テーマ','次の訪問診療に向けて'],
+ ['用意するもの','お薬手帳、今使っている薬、家に残っている薬を用意してください。'],
+ ['伝えたいこと','体調の変化や、食事や眠りなど生活の中で気になることをメモしておきましょう。'],
+ ['家族や支援する方と','体調が変わったときの連絡方法を一緒に確認し、すぐに見つかる場所に置きましょう。'],
+ ['受診・相談の目安','体調に変化があり心配なときは、次回の訪問を待たず、あらかじめ相談した手順で連絡してください。']]},
+ {name:'救急への連絡',kind:4,refs:['em'],rows:[
+ ['テーマ','急に具合が悪くなったとき（大人）'],
+ ['すぐに119番へ','突然息が苦しくなった、呼びかけに反応しない、急に片側の手足に力が入らない、急にうまく話せない。これらは一例です。'],
+ ['電話で伝えること','最初に「救急です」と伝えます。場所や目印、誰がいつからどのような状態かを、質問に沿って伝えてください。'],
+ ['救急車を待つ間','電話の指示に従ってください。余裕があれば、お薬手帳や診察券を用意します。'],
+ ['緊急時の注意','緊急の症状があるときは、下の相談先への連絡や次の予約を待たず、すぐに119番へ電話してください。']]}
+];
+const follow=['次回の予定','相談先と連絡方法'];
 const $=id=>document.getElementById(id);
-let selected=0, next=0, timer, expires=0;
+const make=(tag,text,cls)=>{
+ const el=document.createElement(tag);
+ if(text!==undefined)el.textContent=text;
+ if(cls)el.className=cls;
+ return el;
+};
+let current=0,example=-1,labels=[],pending=null,timer=0,expires=0,snapshot=null,plain='';
 const inputs=()=>Array.from($('fields').querySelectorAll('textarea'));
-const dirty=()=>inputs().some(x=>x.value.trim().length>0);
+const dirty=()=>inputs().some(e=>e.value.trim().length);
+const expired=()=>Boolean(expires&&Date.now()>=expires);
+function same(){
+ return snapshot&&!$('result').hidden&&snapshot.every((value,i)=>$('field-'+i)?.value===value);
+}
 function lock(){
- const locked=!$('checked').checked || !$('output').textContent;
+ const locked=!$('checked').checked || !plain || !same() || expired();
  $('print').disabled=$('copy').disabled=locked;
  document.body.classList.toggle('approved',!locked);
+ return !locked;
 }
 function invalidate(){
+ plain='';snapshot=null;
  $('result').hidden=true;
+ $('output').replaceChildren();
  $('checked').checked=false;
- $('feedback').textContent=$('output').textContent=$('status').textContent='';
+ for(const id of ['reviewNote','status','feedback','attest'])$(id).textContent='';
  lock();
 }
-function start(i){
- clearTimeout(timer);expires=0;
- if($('confirm').open)$('confirm').close();
- selected=i; invalidate();
- const [title,items]=docs[i];$('heading').textContent=title;
- Array.from($('tabs').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
- $('fields').replaceChildren();
- items.forEach((item,j)=>{
- const lab=document.createElement('label');lab.textContent=item;
- if(items.length%2&&j===items.length-1)lab.className='full';
- const input=document.createElement('textarea');
- input.autocomplete='off';input.spellcheck=false;input.rows=2;input.maxLength=1200;
- input.setAttribute('autocorrect','off');input.setAttribute('autocapitalize','off');
- input.placeholder='未確認';
- lab.append(input);$('fields').append(lab);
- });
+function updateSize(){
+ $('output').classList.toggle('large',$('large').checked);
+ $('checked').checked=false;
+ $('feedback').textContent='';
+ lock();
 }
-function choose(i){
- if(!dirty()){start(i);return}
- next=i;$('confirm').showModal();
+function touch(e){
+ if(expired()){
+  if(e){e.preventDefault();e.stopImmediatePropagation()}
+  expire();return;
+ }
+ clearTimeout(timer);
+ expires=Date.now()+900000;timer=setTimeout(expire,900000);
 }
 function expire(){
- start(selected);$('status').textContent='無操作のため入力と下書きを消去しました。';
+ start(current);
+ $('status').textContent='15分間操作がなかったため、入力と下書きを消去しました。';
 }
-function touch(){
- if(expires&&Date.now()>=expires){expire();return}
- clearTimeout(timer);expires=Date.now()+900000;timer=setTimeout(expire,900000);
+function closeConfirm(){
+ pending=null;if($('confirm').open)$('confirm').close();
 }
-docs.forEach(([label],i)=>{
- const btn=document.createElement('button');btn.textContent=label;
- btn.addEventListener('click',()=>{if(i!==selected)choose(i)});$('tabs').append(btn);
+function start(i,j=-1){
+ clearTimeout(timer);expires=0;
+ closeConfirm();invalidate();
+ current=i;example=j;
+ $('large').checked=false;updateSize();
+ const entry=examples[j];
+ const body=entry?entry.rows:docs[i][1].map(label=>[label,'']);
+ const tail=[...(!entry&&i!==4?['受診・相談の目安']:[]),...follow];
+ const rows=body.concat(tail.map(label=>[label,'']));
+ labels=rows.map(pair=>pair[0]);
+ $('heading').textContent=entry?entry.name+' の文例':docs[i][0];
+ Array.from($('tabs').children).forEach((b,k)=>b.setAttribute('aria-pressed',String(!entry&&k===i)));
+ Array.from($('templates').children).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===j)));
+ $('source').replaceChildren();$('source').hidden=!entry;
+ if(entry){
+  $('source').append(make('strong',entry.refs.length?'文例の参考資料（外部サイト）':'院内の予定を確認するためのひな形です。'));
+  for(const key of entry.refs){
+   const [title,url]=sources[key],a=make('a',title);
+   a.href=url;a.rel='noopener noreferrer';a.target='_blank';$('source').append(a);
+  }
+ }
+ $('fields').replaceChildren();
+ rows.forEach(([key,value],k)=>{
+  if(k===body.length)$('fields').append(make('h3','次の受診・連絡について','full'));
+  const full=k===0||(k<body.length&&k===body.length-1&&body.length%2===0)||(tail.length===3&&k===body.length);
+  const label=make('label',key,full?'full':'');
+  const input=make('textarea');input.id='field-'+k;input.autocomplete='off';
+  input.spellcheck=false;input.setAttribute('autocorrect','off');input.setAttribute('autocapitalize','off');
+  input.rows=k===0?1:entry&&k<body.length?3:2;
+  input.placeholder=k===rows.length-2?'次の受診、訪問、検査の予定など':k===rows.length-1?'医療機関の窓口・受付時間など。個人の連絡先は入力不可':'未確認';
+  input.value=value;label.append(input);$('fields').append(label);
+ });
+ if(entry)touch();
+}
+function switchTo(i,j=-1){
+ start(i,j);$('heading').focus();
+}
+function choose(i,j=-1,reset=false){
+ if(!dirty()){switchTo(i,j);return}
+ pending=[i,j];
+ const name=j===-1?docs[i][0]+'（白紙）':examples[j].name;
+ $('reason').textContent=reset?'この画面の入力と下書きを消去し、白紙に戻します。':'入力と下書きを消去し、「'+name+'」に切り替えます。現在の内容は元に戻せません。';
+ $('confirm').showModal();
+}
+function create(){
+ invalidate();
+ if(!dirty()){$('status').textContent='少なくとも1つの項目を記入してください。';return}
+ snapshot=inputs().map(x=>x.value);
+ const vals=snapshot.map(x=>x.trim()||'未確認');
+ const missing=labels.filter((_,i)=>vals[i].includes('未確認'));
+ const draft=missing.length>0;
+ const stamp=draft?'院内用の下書き（未確認項目あり・配布不可）':docs[current][0];
+ const page=$('output');
+ page.append(make('p',stamp,draft?'tag draft':'tag'),make('h3',vals[0]));
+ const parts=[stamp,vals[0]];
+ vals.slice(1).forEach((val,k)=>{
+  const label=labels[k+1];
+  const lines=val.split('\n').length;
+  const div=make('div',undefined,'entry'+(val.includes('未確認')?' missing':'')+(val.length>180||lines>5?' long':''));
+  div.append(make('h4',label),make('p',val));
+  page.append(div);parts.push('【'+label+'】\n'+val);
+ });
+ plain=parts.join('\n\n');
+ $('reviewNote').textContent=draft?'未確認 '+missing.length+'件　'+missing.join('、')+'。配布前に記入し、もう一度作成してください。':'配布前に、診療内容と次の予定・連絡先を医師が確認してください。';
+ $('attest').textContent=draft?'未確認の項目を確認しました。院内用の下書きとして扱います。':'医師として内容・予定・相談先を確認し、患者さんに説明できる内容に整えました。';
+ $('print').textContent=draft?'下書きを印刷':'説明書を印刷';
+ $('copy').textContent=draft?'下書きをコピー':'説明書をコピー';
+ $('result').hidden=false;$('preview').focus();
+}
+docs.forEach(([name],i)=>{
+ const b=make('button',name);b.type='button';
+ b.addEventListener('click',()=>{if(i!==current||example!==-1)choose(i)});
+ $('tabs').append(b);
+});
+examples.forEach(({name,kind},j)=>{
+ const b=make('button',name);b.type='button';
+ b.addEventListener('click',()=>{if(j!==example)choose(kind,j);else $('heading').focus()});
+ $('templates').append(b);
 });
 $('fields').addEventListener('input',invalidate);
-$('cancel').addEventListener('click',()=>$('confirm').close());
-$('yes').addEventListener('click',()=>start(next));
-$('clear').addEventListener('click',()=>choose(selected));
-$('generate').addEventListener('click',()=>{
- invalidate();if(!dirty()){$('status').textContent='少なくとも1つの項目を記入してください。';return}
- const [title,labels]=docs[selected];
- const rows=inputs().map((x,i)=>'【'+labels[i]+'】\n'+(x.value.trim()||'未確認'));
- $('output').textContent=title+'（下書き・医師確認前）\n\n'+rows.join('\n\n');
- $('result').hidden=false;$('preview').focus();
-});
+$('fields').addEventListener('change',invalidate);
+$('clear').addEventListener('click',()=>choose(current,-1,true));
+$('yes').addEventListener('click',()=>{if(pending)switchTo(...pending)});
+$('cancel').addEventListener('click',closeConfirm);
+$('confirm').addEventListener('cancel',()=>{pending=null});
+$('generate').addEventListener('click',create);
+$('large').addEventListener('change',updateSize);
 $('checked').addEventListener('change',lock);
-$('print').addEventListener('click',()=>{if(!$('print').disabled)window.print()});
+$('edit').addEventListener('click',()=>{
+ invalidate();const all=inputs();
+ (all.find(x=>!x.value.trim()||x.value.includes('未確認'))||all[0]).focus();
+});
+$('print').addEventListener('click',()=>{if(lock())window.print()});
 $('copy').addEventListener('click',async()=>{
- if($('copy').disabled)return;
- try{await navigator.clipboard.writeText($('output').textContent);$('feedback').textContent='下書きをコピーしました。'}
- catch{$('feedback').textContent='コピーできませんでした。必要な箇所を選択してコピーしてください。'}
+ if(!lock())return;
+ const identity=snapshot;
+ try{
+  await navigator.clipboard.writeText(plain);
+  if(snapshot===identity)$('feedback').textContent='コピーしました。';
+ }catch{
+  if(snapshot===identity)$('feedback').textContent='コピーできませんでした。必要な箇所を選択してコピーしてください。';
+ }
 });
 document.addEventListener('input',touch,true);
 document.addEventListener('click',touch,true);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&expires&&Date.now()>=expires)expire()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&expired())expire()});
+window.addEventListener('beforeprint',()=>{if(expired())expire();else lock()});
 window.addEventListener('pagehide',()=>start(0));
 window.addEventListener('pageshow',()=>start(0));
-start(0);</script></body></html>
+start(0);
+</script></body></html>
